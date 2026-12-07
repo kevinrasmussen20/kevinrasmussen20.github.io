@@ -7,13 +7,74 @@
 <style>
 :root{color-scheme:light;--ink:#162c2b;--quiet:#48605a;--line:#ccd6cf;--paper:#f3f4ec;--bright:#fafbf7;--deep:#164b40;--active:#d8e8ca}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Inter","Segoe UI",sans-serif}main,header,footer{max-width:1040px;margin:auto;padding:0 28px}header{padding-top:46px;padding-bottom:24px;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0}h1{font:600 clamp(34px,6vw,62px)/1.08 "Georgia",serif;letter-spacing:-.03em;margin:12px 0}h2{font-size:22px;line-height:1.2}h3{font-size:16px}header p{color:var(--quiet);max-width:70ch}header p:first-child{font-size:14px;font-weight:650;color:var(--deep)}main{padding-top:24px}#app{display:grid;grid-template-columns:minmax(195px,29%) auto;gap:20px;align-items:start}nav,article{background:var(--bright);border:1px solid var(--line);border-radius:12px}nav{padding:14px}nav h2{font-size:16px;margin:2px 6px 9px}.case{font:inherit;display:block;width:100%;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);text-align:left;padding:8px 10px;cursor:pointer}.case:hover{border-color:var(--line)}.case[aria-pressed=true]{background:var(--active);border-color:#a9c19c}.case strong,.case small{display:block}.case strong{font-weight:700}.case small{color:var(--quiet);font-size:13px}button:focus-visible{outline:3px solid #276eb7;outline-offset:1px}article{padding:22px 25px}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 24px}dl div{border-top:1px solid var(--line);padding-top:7px}dt{color:var(--quiet);font-size:13px}dd{margin:0;font-weight:600}.output{border-left:3px solid var(--deep);padding:4px 0 4px 14px;white-space:pre-line;margin-top:7px}.check{margin-top:22px;padding-top:15px;border-top:1px solid var(--line);color:var(--quiet)}footer{font-size:13px;color:var(--quiet);padding-top:22px;padding-bottom:34px}@media(max-width:620px){main,header,footer{padding-left:16px;padding-right:16px}header{padding-top:25px}#app{grid-template-columns:1fr}#cases{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.case{padding:5px 7px}.case small{font-size:11px}article{padding:18px}dl{gap:8px}}@media print{body{background:white}.case{color:black}footer{padding-bottom:0}}
+header a{color:var(--deep);text-underline-offset:.2em;font-weight:650}a:focus-visible{outline:3px solid #276eb7;outline-offset:3px}.operator{margin-top:18px;padding:12px 14px;border:1px solid #bb9b55;background:#fff7e3;border-radius:6px}.operator p{margin-top:4px}.checks{margin-top:18px}button:focus-visible{outline-offset:2px}
 </style>
 </head>
 <body>
-<header><p>Kevin Rasmussen · Independent Airtable prototype</p><h1>TaxDrop case operations</h1><p>Pick a synthetic case to see what the operator knows, what the system prepares, and which step still needs a human.</p></header>
-<main><div id="app"><nav aria-label="Sample cases"><h2>Sample cases</h2><div id="cases"></div></nav><article aria-live="polite" aria-atomic="true"><h2 id="case-title"></h2><dl id="facts"></dl><h3>Draft and operator guidance</h3><p class="output" id="preview"></p><p class="check" id="check"></p></article></div><noscript>Enable JavaScript to select the six sample cases. This demonstration runs entirely in your browser.</noscript></main>
-<footer>These six outputs were checked in the Airtable base on December 7, 2026. Selecting a case displays a saved result. This standalone copy uses no accounts, automation runs or customer contact information.</footer>
-<script id="case-data" type="application/json">[{"id":"C-001","stage":"New Review","queue":"Case Triage","evidence":"Not Started","result":"Pending","days":159,"preview":"Internal triage: Review the property information and record the recommendation before requesting anything from the homeowner."},{"id":"C-002","stage":"Waiting Authorization","queue":"Authorization & Evidence","evidence":"Needed","result":"Pending","days":-83,"preview":"Authorization draft: We are waiting for the signed authorization for this case. Please use the agreed secure channel or let us know if you need help with the next step.\nInternal deadline check: The recorded date has passed. Verify the current case status before any outreach."},{"id":"C-003","stage":"Evidence Needed","queue":"Authorization & Evidence","evidence":"Needed","result":"Pending","days":159,"preview":"Evidence draft: We are waiting for supporting documents. Please check the requested items with your case contact and use the agreed secure channel."},{"id":"C-004","stage":"Won","queue":"Closed/Complete","evidence":"Complete","result":"Won","days":-206,"preview":"Outcome recorded. No new review or referral draft is due."},{"id":"C-005","stage":"Waiting Authorization","queue":"Authorization & Evidence","evidence":"Not Started","result":"Pending","days":-83,"preview":"Authorization draft: We are waiting for the signed authorization for this case. Please use the agreed secure channel or let us know if you need help with the next step.\nInternal deadline check: The recorded date has passed. Verify the current case status before any outreach."},{"id":"C-006","stage":"Evidence Needed","queue":"Authorization & Evidence","evidence":"Needed","result":"Pending","days":-175,"preview":"Evidence draft: We are waiting for supporting documents. Please check the requested items with your case contact and use the agreed secure channel.\nInternal deadline check: The recorded date has passed. Verify the current case status before any outreach."}]</script>
+<header><p><a href="https://kevinrasmussen20.github.io/">Kevin Rasmussen’s portfolio</a> · Independent Airtable prototype</p><h1>TaxDrop case operations</h1><p>Pick a synthetic case to see what the operator knows, what the system prepares, and which step still needs a human.</p></header>
+<main><div id="app"><nav aria-label="Sample cases"><h2>Sample cases</h2><div id="cases"></div></nav><article aria-live="polite" aria-atomic="true"><h2 id="case-title"></h2><dl id="facts"></dl><section aria-labelledby="preview-label"><h3 id="preview-label"></h3><p class="output" id="preview"></p></section><aside class="operator" id="internal-warning" aria-labelledby="warning-heading" hidden><h3 id="warning-heading">Internal deadline check</h3><p id="warning-text"></p></aside><p class="check" id="check"></p></article></div><noscript>Enable JavaScript to select the six sample cases. This demonstration runs entirely in your browser.</noscript></main>
+<footer>These six outputs were checked in the Airtable base on December 7, 2026. Selecting a case displays that saved result, including any deadline warning recorded at the time. This standalone copy uses no accounts, automation runs or customer contact information.</footer>
+<script id="case-data" type="application/json">
+[
+  {
+    "id": "C-001",
+    "stage": "New Review",
+    "queue": "Case Triage",
+    "evidence": "Not Started",
+    "result": "Pending",
+    "days": 159,
+    "guidance": "Review the property information and record the recommendation before requesting anything from the homeowner."
+  },
+  {
+    "id": "C-002",
+    "stage": "Waiting Authorization",
+    "queue": "Authorization & Evidence",
+    "evidence": "Needed",
+    "result": "Pending",
+    "days": -83,
+    "draft": "We are waiting for the signed authorization for this case. Please use the agreed secure channel or let us know if you need help with the next step.",
+    "internalWarning": "The recorded date has passed. Verify the current case status before any outreach."
+  },
+  {
+    "id": "C-003",
+    "stage": "Evidence Needed",
+    "queue": "Authorization & Evidence",
+    "evidence": "Needed",
+    "result": "Pending",
+    "days": 159,
+    "draft": "We are waiting for supporting documents. Please check the requested items with your case contact and use the agreed secure channel."
+  },
+  {
+    "id": "C-004",
+    "stage": "Won",
+    "queue": "Closed/Complete",
+    "evidence": "Complete",
+    "result": "Won",
+    "days": -206,
+    "guidance": "Outcome recorded. No new review or referral draft is due."
+  },
+  {
+    "id": "C-005",
+    "stage": "Waiting Authorization",
+    "queue": "Authorization & Evidence",
+    "evidence": "Not Started",
+    "result": "Pending",
+    "days": -83,
+    "draft": "We are waiting for the signed authorization for this case. Please use the agreed secure channel or let us know if you need help with the next step.",
+    "internalWarning": "The recorded date has passed. Verify the current case status before any outreach."
+  },
+  {
+    "id": "C-006",
+    "stage": "Evidence Needed",
+    "queue": "Authorization & Evidence",
+    "evidence": "Needed",
+    "result": "Pending",
+    "days": -175,
+    "draft": "We are waiting for supporting documents. Please check the requested items with your case contact and use the agreed secure channel.",
+    "internalWarning": "The recorded date has passed. Verify the current case status before any outreach."
+  }
+]
+</script>
 <script>
 'use strict';
 const cases = JSON.parse(document.getElementById('case-data').textContent);
@@ -38,7 +99,11 @@ function selectCase(selected) {
     value.textContent = selected[key];
     group.append(term,value); facts.append(group);
   }
-  document.getElementById('preview').textContent = selected.preview;
+  const isDraft = Boolean(selected.draft);
+  document.getElementById('preview-label').textContent = isDraft ? 'Customer-facing draft' : 'Operator guidance';
+  document.getElementById('preview').textContent = selected.draft || selected.guidance;
+  document.getElementById('warning-text').textContent = selected.internalWarning || '';
+  document.getElementById('internal-warning').hidden = !selected.internalWarning;
   document.getElementById('check').textContent = checks[selected.stage];
 }
 for (const item of cases) {
