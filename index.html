@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kevinrasmussen20.github.io/">
   <meta property="og:title" content="Kevin Rasmussen | Operations &amp; Business Systems">
-  <meta property="og:description" content="See how I reconciled repair orders, tested a billing handoff, and routed cases in a six-record interactive demo.">
+  <meta property="og:description" content="Three repair orders, three billing decisions. See how Kevin Rasmussen checked completed repairs against invoices in a synthetic work sample.">
   <meta property="og:image" content="https://kevinrasmussen20.github.io/selected-work-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,22 +31,20 @@
     .skip:focus { transform:none; }
     header { border-bottom:1px solid var(--rule); }
     .bar { min-height:4.75rem; display:flex; justify-content:space-between; align-items:center; gap:1.5rem; }
-    .name { font-weight:700; font-size:1.12rem; letter-spacing:-.025em; } .bar nav { justify-content:flex-end; }
+    .name { font-weight:700; font-size:1.12rem; letter-spacing:-.025em; }
+    .discipline { color:var(--muted); margin-left:1rem; font-size:.93rem; } .bar nav { justify-content:flex-end; }
     nav,.links { display:flex; flex-wrap:wrap; gap:.65rem 1.5rem; align-items:center; }
     nav a,.links a,.case-link { font-weight:600; }
     nav a { font-size:.92rem; }
-    .intro { padding:clamp(2.4rem, 5.2vw, 5rem) 0 clamp(2.1rem,4.2vw,3.6rem); }
-    h1 { max-width:16ch; font-size:clamp(2.75rem,5.9vw,5.1rem); line-height:1.02; letter-spacing:-.055em; }
-    .intro p { color:var(--muted); max-width:46rem; font-size:clamp(1.03rem,1.8vw,1.25rem); margin:1.2rem 0 1.4rem; }
-    .button { display:inline-block; border:1px solid var(--green); background:var(--green); color:white; padding:.6rem 1.05rem; border-radius:.3rem; text-decoration:none; }
-    .button:hover { background:#103e34; text-decoration:underline; }
-    .feature { background:#143d3b; color:#f4f5e9; border-radius:.55rem; padding:clamp(1.35rem,3.6vw,2.7rem); display:grid; grid-template-columns:1fr 1.1fr; gap:1.5rem 2.5rem; align-items:center; }
+    h1 { max-width:19ch; margin:.5rem 0 .8rem; font-size:clamp(2.1rem,4.4vw,3.8rem); line-height:1.04; letter-spacing:-.045em; text-wrap:balance; }
+    .button { display:inline-block; margin-top:1.25rem; border:1px solid #f4f5e9; background:#f4f5e9; color:#143d3b; padding:.65rem 1.05rem; border-radius:.3rem; text-decoration:none; font-weight:650; }
+    .button:hover { background:white; text-decoration:underline; }
+    .feature { margin-top:clamp(1.2rem,3.2vw,2.6rem); background:#143d3b; color:#f4f5e9; border-radius:.55rem; padding:clamp(1.35rem,3.6vw,2.7rem); display:grid; grid-template-columns:1fr 1.1fr; gap:1.4rem 2.5rem; align-items:center; }
     .tag { color:var(--muted); font-weight:700; font-size:.82rem; letter-spacing:.025em; }
     .feature .tag { color:#bde0cf; }
     h2 { font-size:clamp(1.8rem,3.15vw,2.75rem); line-height:1.12; letter-spacing:-.04em; }
-    .feature h2 { margin:.48rem 0 .85rem; }
     .feature p { max-width:43rem; }
-    .feature .case-link { display:inline-block; color:white; margin-top:1rem; }
+    .feature .case-link { display:inline-block; margin-top:.8rem; font-size:.92rem; }
     .extract { background:#f2f3e9; color:var(--ink); border-radius:.35rem; padding:1.25rem; }
     .extract strong { display:block; font-size:1.22rem; line-height:1.2; }
     .extract .note { font-size:.9rem; margin:.35rem 0 1rem; color:var(--muted); }
@@ -59,60 +57,57 @@
     article { border-top:1px solid var(--rule); padding:1.55rem 0; display:grid; grid-template-columns:minmax(14em,.75fr) minmax(0,1.25fr); gap:1rem 3.75rem; }
     h3 { font-size:clamp(1.18rem,2vw,1.55rem); line-height:1.2; letter-spacing:-.025em; margin-top:.4rem; }
     article .links { margin-top:.6rem; } footer { border-top:1px solid var(--rule); margin-top:1.2rem; }
+    .bio { max-width:44rem; color:var(--muted); margin:0 0 1.2rem; }
     .foot { padding:1.45rem 0 2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.7rem; }
     @media(max-width:760px) { .feature { grid-template-columns:1fr; } article { gap:1.75rem; } }
-    @media(max-width:590px) { .wrap { width:calc(100% - 2rem); } .bar { min-height:3.8rem; } nav { gap:.65rem; } nav a { font-size:.84rem; } .name { font-size:1rem; } article { display:block; } article p:not(.tag) { margin-top:.65rem; } .feature { padding:1.25rem; } .extract { padding:.8rem; } .extract table { font-size:.8rem; } th,td { padding:.45rem .25rem .45rem 0; } }
-    @media(max-width:360px) { .bar { flex-wrap:wrap; gap:.2rem .8rem; padding:.6rem 0; } }
+    @media(max-width:590px) { .wrap { width:calc(100% - 2rem); } .bar { min-height:4rem; gap:.5rem; } .discipline { display:block; margin:0; font-size:.76rem; } nav { gap:.65rem; } nav a { font-size:.84rem; } .name { font-size:1rem; } article { display:block; } article p:not(.tag) { margin-top:.65rem; } .feature { padding:1.15rem; } .extract { padding:.85rem; } .extract table { font-size:.82rem; } th,td { padding:.45rem .25rem .45rem 0; } }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to work samples</a>
   <header><div class="wrap bar">
-    <span class="name">Kevin Rasmussen</span>
-    <nav aria-label="Portfolio"><a href="#projects">Projects</a><a href="https://coutureincny.com/model/kevin/">NYC modeling</a></nav>
+    <div><span class="name">Kevin Rasmussen</span><span class="discipline">Operations &amp; business systems</span></div>
+    <nav aria-label="Portfolio"><a href="#projects">More work</a></nav>
   </div></header>
   <main id="main" class="wrap">
-    <section class="intro" aria-labelledby="title">
-      <h1 id="title">Operations &amp; business systems</h1>
-      <p>At Beyond MD, I supported patient follow-up and CPAP resupply on a remote team and wrote a patient FAQ. In my project work, I build ways to see which records need attention and who can act on them.</p>
-      <div class="links"><a class="button" href="Kevin_Rasmussen_Selected_Work.pdf">Open my one-page work sample (PDF)</a><a href="taxdrop.html">Try the case-routing demo</a></div>
-    </section>
     <section class="feature" aria-labelledby="repair">
       <div>
-        <p class="tag">Repair-shop billing · AI-assisted prototype</p>
-        <h2 id="repair">Which completed repairs still need an invoice?</h2>
-        <p>I matched 120 synthetic repair orders to 91 invoices by order ID and checked the completion date. I found that a priority field was being calculated without sorting the queue. I specified the order each role should see, and Codex implemented the change.</p>
-        <a class="case-link" href="https://www.loom.com/share/22b8125bcc66435e83e614fb9138fd48">Watch the repair-order walkthrough</a>
+        <p class="tag">Repair-shop billing · Synthetic data</p>
+        <h1 id="repair">Which order needs billing review?</h1>
+        <p><strong>Start with RO-26001.</strong> The repair was complete on July 28 and had a $14,800 estimate. No invoice referenced that order.</p>
+        <a class="button" href="Kevin_Rasmussen_Selected_Work.pdf">Read the one-page PDF</a>
       </div>
       <div class="extract">
-        <strong>6 completed repairs awaiting invoices</strong>
-        <p class="note">Their estimates totaled $53,310 in the synthetic data.</p>
+        <strong>6 completed orders had no matching invoice</strong>
+        <p class="note">I matched 120 synthetic repair orders to 91 invoices by order ID and checked completion dates. The six estimates totaled <b>$53,310</b>.</p>
         <table><caption>Three orders from the reconciliation</caption>
-          <thead><tr><th scope="col">Order</th><th scope="col">Repair</th><th scope="col">Invoice</th><th scope="col">Action</th></tr></thead>
+          <thead><tr><th scope="col">Order</th><th scope="col">Record check</th><th scope="col">Next step</th></tr></thead>
           <tbody>
-            <tr><td class="id">RO-26001</td><td>Complete</td><td>Missing</td><td>Review for billing</td></tr>
-            <tr><td class="id">RO-26002</td><td>Complete</td><td>Matched</td><td>Already invoiced</td></tr>
-            <tr><td class="id">RO-26008</td><td>Open</td><td>Missing</td><td>Await completion</td></tr>
+            <tr><td class="id">RO-26001</td><td>Complete, no invoice</td><td>Send to billing for review</td></tr>
+            <tr><td class="id">RO-26002</td><td>Complete, invoice INV-27001</td><td>Keep existing invoice</td></tr>
+            <tr><td class="id">RO-26008</td><td>In progress, no invoice</td><td>Keep with service</td></tr>
           </tbody>
         </table>
+        <a class="case-link" href="https://www.loom.com/share/22b8125bcc66435e83e614fb9138fd48">Watch the repair-order walkthrough</a>
       </div>
     </section>
     <section class="projects" id="projects" aria-labelledby="more">
       <h2 id="more">More selected work</h2>
+      <p class="bio">At Beyond MD, I supported patient follow-up and CPAP resupply and wrote a patient FAQ. My systems projects also cover accounting handoffs and case management.</p>
       <article><div><p class="tag">Airtable · Make · QuickBooks Online Sandbox</p><h3>Time-entry handoff to accounting</h3></div>
-        <div><p>I configured Make to send approved time entries to QuickBooks and write the returned TimeActivity ID and UTC sync time to the original Airtable row. Six historical sandbox entries retained both values across two test dates.</p>
+        <div><p>Six approved time entries in Airtable retained the ID returned by QuickBooks and the UTC sync time across two sandbox test dates.</p>
         <div class="links"><a href="https://www.loom.com/share/2812358829e94d25b7f8a61d9105f4bc">Watch the billing handoff</a></div></div>
       </article>
       <article><div><p class="tag">TaxDrop · Interactive prototype</p><h3>Case routing and follow-up</h3></div>
-        <div><p>I specified what an operator should see in the case queue, including the owner, missing evidence and next action. I shared the prototype with a prospective employer. Try C-002 for a missing authorization and C-003 for missing documents to see how the draft changes. Selecting a case sends no messages.</p>
+        <div><p>I specified how the queue shows the owner, missing evidence and next action. Choose one of six synthetic cases to see its follow-up draft or operator instructions.</p>
         <div class="links"><a href="taxdrop.html">Open the six-case demo</a></div></div>
       </article>
       <article><div><p class="tag">Independent Paycom simulation · Excel &amp; Power BI</p><h3>Onboarding and implementation reporting</h3></div>
-        <div><p>I modeled 50 synthetic onboarding records with owners, document counts, stages and target go-live dates. I used lookups and timing flags to identify cases for follow-up and tracked 100 RFP records separately.</p>
+        <div><p>I used timing flags to find cases needing follow-up across 50 synthetic onboarding records. A separate tracker covers 100 RFP records.</p>
         <div class="links"><a href="https://github.com/kevinrasmussen20/Paycom_Operations_Portfolio/blob/main/Paycom_Data_Operations/Data_CSVs/onboarding_clients.csv">Inspect the source records</a><a href="https://github.com/kevinrasmussen20/Paycom_Operations_Portfolio/tree/main/Paycom_Data_Operations">Open the reporting project</a></div></div>
       </article>
     </section>
   </main>
-  <footer><div class="wrap foot"><div><strong>NYC commercial modeling</strong><p><a href="https://coutureincny.com/model/kevin/">Book through Couture Modeling</a> · NYC local hire by arrangement</p></div><div class="links"><a href="https://www.linkedin.com/in/kevin-rasmussen-552b0b13b/">LinkedIn</a><a href="https://verify.skilljar.com/c/ffvwbb89wqvi">Verify my Airtable Builder credential</a></div></div></footer>
+  <footer><div class="wrap foot"><div class="links"><a href="https://www.linkedin.com/in/kevin-rasmussen-552b0b13b/">LinkedIn</a><a href="https://verify.skilljar.com/c/ffvwbb89wqvi">Verify my Airtable Builder credential</a></div></div></footer>
 </body>
 </html>
