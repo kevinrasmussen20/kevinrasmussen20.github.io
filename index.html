@@ -8,11 +8,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kevinrasmussen20.github.io/">
   <meta property="og:title" content="Kevin Rasmussen | Operations &amp; Business Systems">
-  <meta property="og:description" content="Three repair orders, three billing decisions. See how Kevin Rasmussen checked completed repairs against invoices in a synthetic work sample.">
+  <meta property="og:description" content="Is the repair finished? Is there a bill for that job? See how two questions lead to three different next steps in this repair-shop work sample.">
   <meta property="og:image" content="https://kevinrasmussen20.github.io/selected-work-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kevin Rasmussen’s selected work, featuring a repair-shop example that reconciles 120 synthetic orders with 91 invoices.">
+  <meta property="og:image:alt" content="Kevin Rasmussen’s repair-shop work sample. If the repair is finished and there is no bill, ask billing to check. 120 repair orders checked against 91 invoices.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f6f0">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
@@ -44,14 +44,23 @@
     .feature .tag { color:#bde0cf; }
     h2 { font-size:clamp(1.8rem,3.15vw,2.75rem); line-height:1.12; letter-spacing:-.04em; }
     .feature p { max-width:43rem; }
-    .feature .case-link { display:inline-block; margin-top:.8rem; font-size:.92rem; }
-    .extract { background:#f2f3e9; color:var(--ink); border-radius:.35rem; padding:1.25rem; }
-    .extract strong { display:block; font-size:1.22rem; line-height:1.2; }
-    .extract .note { font-size:.9rem; margin:.35rem 0 1rem; color:var(--muted); }
-    table { border-collapse:collapse; width:100%; font-size:.87rem; }
-    caption { text-align:left; color:var(--muted); font-size:.78rem; padding:0 0 .4rem; }
-    th,td { padding:.52rem .35rem .52rem 0; border-top:1px solid var(--rule); text-align:left; vertical-align:top; }
-    th { font-size:.76rem; } .id { white-space:nowrap; }
+    .checks { margin:1.25rem 0 0; max-width:24rem; }
+    .checks div { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; border-top:1px solid #50716b; padding:.45rem 0; }
+    .checks dd { margin:0; font-weight:750; color:#d4efe1; }
+    .decision { margin:.35rem 0 .75rem; color:#fff4cc; font-size:1.25rem; font-weight:750; }
+    .summary { font-size:.96rem; line-height:1.5; }
+    .extract { background:#f2f3e9; color:var(--ink); border-radius:.35rem; padding:clamp(1rem,2.4vw,1.75rem); }
+    .extract h2 { font:650 clamp(1.2rem,2.3vw,1.6rem)/1.2 "Inter","Segoe UI",Arial,sans-serif; letter-spacing:-.025em; }
+    .outcomes { margin:.4rem 0 0; padding:0; list-style:none; }
+    .outcomes li { display:grid; grid-template-columns:2rem 1fr; gap:.7rem; border-bottom:1px solid var(--rule); padding:.85rem 0; }
+    .outcomes h3 { margin:0 0 .15rem; font-size:1.03rem; line-height:1.3; }
+    .outcomes p { font-size:.94rem; line-height:1.4; }
+    .outcomes .ref { margin-top:.3rem; color:var(--muted); font-size:.8rem; font-variant-numeric:tabular-nums; }
+    .mark { display:grid; width:2rem; height:2rem; place-items:center; font:700 1.15rem/1 "Segoe UI",Arial,sans-serif; }
+    .review { color:#664500; background:#f4deb0; border-radius:50%; }
+    .billed { color:#175446; background:#d2e8d8; border-radius:.25rem; }
+    .service { color:#2d4960; background:#dbe5e9; border-radius:.8rem .8rem .2rem .8rem; }
+    .feature .case-link { display:inline-block; margin-top:.85rem; font-size:.92rem; }
     .projects { padding:clamp(2.1rem,4.8vw,4rem) 0 .75rem; }
     .projects > h2 { margin-bottom:1rem; }
     article { border-top:1px solid var(--rule); padding:1.55rem 0; display:grid; grid-template-columns:minmax(14em,.75fr) minmax(0,1.25fr); gap:1rem 3.75rem; }
@@ -60,7 +69,7 @@
     .bio { max-width:44rem; color:var(--muted); margin:0 0 1.2rem; }
     .foot { padding:1.45rem 0 2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.7rem; }
     @media(max-width:760px) { .feature { grid-template-columns:1fr; } article { gap:1.75rem; } }
-    @media(max-width:590px) { .wrap { width:calc(100% - 2rem); } .bar { min-height:4rem; gap:.5rem; } .discipline { display:block; margin:0; font-size:.76rem; } nav { gap:.65rem; } nav a { font-size:.84rem; } .name { font-size:1rem; } article { display:block; } article p:not(.tag) { margin-top:.65rem; } .feature { padding:1.15rem; } .extract { padding:.85rem; } .extract table { font-size:.82rem; } th,td { padding:.45rem .25rem .45rem 0; } }
+    @media(max-width:590px) { .wrap { width:calc(100% - 2rem); } .bar { min-height:4rem; gap:.5rem; } .discipline { display:block; margin:0; font-size:.76rem; } nav { gap:.65rem; } nav a { font-size:.84rem; } .name { font-size:1rem; } article { display:block; } article p:not(.tag) { margin-top:.65rem; } .feature { padding:1.15rem; } .checks { margin-top:.8rem; } .extract { padding:.95rem; } }
   </style>
 </head>
 <body>
@@ -72,22 +81,29 @@
   <main id="main" class="wrap">
     <section class="feature" aria-labelledby="repair">
       <div>
-        <p class="tag">Repair-shop billing · Synthetic data</p>
-        <h1 id="repair">Which order needs billing review?</h1>
-        <p><strong>Start with RO-26001.</strong> The repair was complete on July 28 and had a $14,800 estimate. No invoice referenced that order.</p>
+        <p class="tag">Repair-shop billing · Work sample</p>
+        <h1 id="repair">Which job goes to billing?</h1>
+        <dl class="checks">
+          <div><dt>Is the repair finished?</dt><dd>Yes</dd></div>
+          <div><dt>Is there a bill for that job?</dt><dd>No</dd></div>
+        </dl>
+        <p class="decision"><span aria-hidden="true">→ </span>Ask billing to check.</p>
+        <p class="summary">I checked 120 repair orders against 91 invoices. Six finished repairs had no matching bill. Their estimates totaled <strong>$53,310</strong>.</p>
         <a class="button" href="Kevin_Rasmussen_Selected_Work.pdf">Read the one-page PDF</a>
       </div>
       <div class="extract">
-        <strong>6 completed orders had no matching invoice</strong>
-        <p class="note">I matched 120 synthetic repair orders to 91 invoices by order ID and checked completion dates. The six estimates totaled <b>$53,310</b>.</p>
-        <table><caption>Three orders from the reconciliation</caption>
-          <thead><tr><th scope="col">Order</th><th scope="col">Record check</th><th scope="col">Next step</th></tr></thead>
-          <tbody>
-            <tr><td class="id">RO-26001</td><td>Complete, no invoice</td><td>Send to billing for review</td></tr>
-            <tr><td class="id">RO-26002</td><td>Complete, invoice INV-27001</td><td>Keep existing invoice</td></tr>
-            <tr><td class="id">RO-26008</td><td>In progress, no invoice</td><td>Keep with service</td></tr>
-          </tbody>
-        </table>
+        <h2>Three repairs, three next steps</h2>
+        <ul class="outcomes">
+          <li><span class="mark review" aria-hidden="true">→</span><div>
+            <h3>Ask billing to check</h3><p>The repair finished July 28 with a $14,800 estimate. No bill listed this job.</p><p class="ref">Job RO-26001</p>
+          </div></li>
+          <li><span class="mark billed" aria-hidden="true">✓</span><div>
+            <h3>Already billed</h3><p>The repair finished July 15. An existing bill covers the job, so skip a second bill.</p><p class="ref">Job RO-26002 · Bill INV-27001</p>
+          </div></li>
+          <li><span class="mark service" aria-hidden="true">…</span><div>
+            <h3>Keep with the repair team</h3><p>This job has no bill yet. The repair is still in progress.</p><p class="ref">Job RO-26008</p>
+          </div></li>
+        </ul>
         <a class="case-link" href="https://www.loom.com/share/22b8125bcc66435e83e614fb9138fd48">Watch the repair-order walkthrough</a>
       </div>
     </section>
@@ -99,11 +115,11 @@
         <div class="links"><a href="https://www.loom.com/share/2812358829e94d25b7f8a61d9105f4bc">Watch the billing handoff</a></div></div>
       </article>
       <article><div><p class="tag">TaxDrop · Interactive prototype</p><h3>Case routing and follow-up</h3></div>
-        <div><p>I specified how the queue shows the owner, missing evidence and next action. Choose one of six synthetic cases to see its follow-up draft or operator instructions.</p>
+        <div><p>I specified how the queue shows the owner, missing evidence and next action. Choose one of six cases to see its follow-up draft or operator instructions.</p>
         <div class="links"><a href="taxdrop.html">Open the six-case demo</a></div></div>
       </article>
       <article><div><p class="tag">Independent Paycom simulation · Excel &amp; Power BI</p><h3>Onboarding and implementation reporting</h3></div>
-        <div><p>I used timing flags to find cases needing follow-up across 50 synthetic onboarding records. A separate tracker covers 100 RFP records.</p>
+        <div><p>I used timing flags to find cases needing follow-up across 50 sample onboarding records. A separate tracker covers 100 RFP records.</p>
         <div class="links"><a href="https://github.com/kevinrasmussen20/Paycom_Operations_Portfolio/blob/main/Paycom_Data_Operations/Data_CSVs/onboarding_clients.csv">Inspect the source records</a><a href="https://github.com/kevinrasmussen20/Paycom_Operations_Portfolio/tree/main/Paycom_Data_Operations">Open the reporting project</a></div></div>
       </article>
     </section>
